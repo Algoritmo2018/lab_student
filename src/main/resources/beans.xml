@@ -2,8 +2,13 @@
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
-       https://www.springframework.org/schema/beans/spring-beans.xsd">
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id="studentService" class="com.student.service.StudentServiceImpl" />
+    <bean id="studentDao" class="com.student.dao.StudentDaoImpl" />
+
+    <bean id="studentService" class="com.student.service.StudentServiceImpl">
+        <property name="studentDao" ref="studentDao" />
+        <property name="numberOfStudents" value="2" />
+    </bean>
 
 </beans>
