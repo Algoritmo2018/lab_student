@@ -3,25 +3,32 @@ package com.student.service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Value;
 import com.student.core.Student;
 import com.student.dao.StudentDao;
-import com.student.dao.StudentDaoImpl;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
-public class StudentServiceImpl implements StudentService { 
-private int numberOfStudents;
-    private StudentDao studentDao = new StudentDaoImpl();
+@Named("studentService")
+public class StudentServiceImpl implements StudentService {
+
+    @Value("2")
+    private int numberOfStudents;
+
+    @Inject
+    private StudentDao studentDao;
+
     public StudentDao getStudentDao() {
         return studentDao;
     }
 
     public int getNumberOfStudents() {
-    return numberOfStudents;
-}
+        return numberOfStudents;
+    }
 
-public void setNumberOfStudents(int numberOfStudents) {
-    this.numberOfStudents = numberOfStudents;
-}
-
+    public void setNumberOfStudents(int numberOfStudents) {
+        this.numberOfStudents = numberOfStudents;
+    }
 
     public StudentServiceImpl() {
     }
@@ -37,7 +44,7 @@ public void setNumberOfStudents(int numberOfStudents) {
 
     @Override
     public List<Student> getAllStudents() {
-         return studentDao.findAll().stream()
+        return studentDao.findAll().stream()
         .limit(numberOfStudents)
         .collect(Collectors.toList());
     }
