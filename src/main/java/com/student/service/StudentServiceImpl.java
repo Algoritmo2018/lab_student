@@ -1,5 +1,7 @@
 package com.student.service;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -12,11 +14,17 @@ import jakarta.inject.Named;
 @Named("studentService")
 public class StudentServiceImpl implements StudentService {
 
-    @Value("2")
+    @Value("${max}")
     private int numberOfStudents;
+
+    @Value("${department}")
+    private String department;
 
     @Inject
     private StudentDao studentDao;
+
+    @Value("#{studentDao.findAll().?[dept.equals('${department}')]}")
+    private Collection<Student> departments = new ArrayList<Student>();
 
     public StudentDao getStudentDao() {
         return studentDao;
@@ -28,6 +36,14 @@ public class StudentServiceImpl implements StudentService {
 
     public void setNumberOfStudents(int numberOfStudents) {
         this.numberOfStudents = numberOfStudents;
+    }
+
+    public Collection<Student> getDepartments() {
+        // Filtra na hora, com os alunos que já foram registados
+        // É o mesmo filtro do SPEL: dept == ${department}
+        return studentDao.findAll().stream()
+                .filter(s -> department != null && department.equals(s.getDept()))
+                .collect(Collectors.toList());
     }
 
     public StudentServiceImpl() {

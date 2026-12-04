@@ -4,7 +4,7 @@ public class Student {
     private Long id;
     private String name;
     private String email;
-
+    private String dept;
     public Student() {
     }
 
@@ -13,7 +13,14 @@ public class Student {
         this.name = name;
         this.email = email;
     }
+   public String getDept() {
+        return dept;
+    }
 
+    public void setDept(String dept) {
+        this.dept = dept;
+    }
+    
     public Long getId() {
         return id;
     }
