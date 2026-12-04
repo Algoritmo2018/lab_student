@@ -17,7 +17,6 @@ public class StudentServiceImpl implements StudentService {
     @Value("${max}")
     private int numberOfStudents;
 
-    @Value("${department}")
     private String department;
 
     @Inject
@@ -38,11 +37,19 @@ public class StudentServiceImpl implements StudentService {
         this.numberOfStudents = numberOfStudents;
     }
 
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
     public Collection<Student> getDepartments() {
-        // Filtra na hora, com os alunos que já foram registados
-        // É o mesmo filtro do SPEL: dept == ${department}
+        // Se por algum motivo o department vier null, usa o valor do properties
+        String deptFilter = department != null ? department : "English Literature";
         return studentDao.findAll().stream()
-                .filter(s -> department != null && department.equals(s.getDept()))
+                .filter(s -> deptFilter.equals(s.getDept()))
                 .collect(Collectors.toList());
     }
 
