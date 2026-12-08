@@ -3,9 +3,7 @@ package com.student.dao;
 import java.util.ArrayList;
 import java.util.List;
 import com.student.core.Student;
-import jakarta.inject.Named;
-
-@Named("studentDao")
+  
 public class StudentDaoImpl implements StudentDao {
 
     private List<Student> students = new ArrayList<>();

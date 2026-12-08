@@ -8,10 +8,8 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import com.student.core.Student;
 import com.student.dao.StudentDao;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
-
-@Named("studentService")
+import jakarta.inject.Inject; 
+ 
 public class StudentServiceImpl implements StudentService {
 
     @Value("${max}")
