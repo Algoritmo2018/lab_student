@@ -1,0 +1,86 @@
+package com.student.controller;
+
+import java.util.Collection;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestTemplate;
+
+import com.student.core.Student;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.equalTo;
+
+public class StudentControllerTest {
+
+    private String URL = "http://localhost:8081/college/student";
+    private HttpHeaders headers;
+
+    @BeforeEach
+    void setUp() {
+        headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+    }
+
+    @Test
+    void testAdd() {
+        Student student = new Student(0L, "Susan Doubtfire", "susan@college.com");
+        student.setDept("French");
+
+        ResponseEntity<String> responseEntity = new RestTemplate()
+                .postForEntity(URL, new HttpEntity<Student>(student, headers), String.class);
+
+        // O POST do 6.1 devolve 202 + header Location: /college/student/{id}
+        String locationUrl = responseEntity.getHeaders().get("location").get(0);
+        System.out.println("Location: " + locationUrl);
+
+        // Vai buscar o aluno novo com o URL do header
+        ResponseEntity<Student> response = new RestTemplate()
+                .getForEntity("http://localhost:8081" + locationUrl, Student.class);
+
+        System.out.println(response.getBody());
+        assertThat(response.getStatusCode(), equalTo(HttpStatus.OK));
+    }
+
+    @Test
+    void testAddNegative() {
+        // name = null -> o teu StudentServiceImpl não chama o DAO -> 400
+        Student student = new Student(0L, null, "susan@college.com");
+        student.setDept("French");
+
+        Assertions.assertThrows(HttpClientErrorException.class, () -> {
+            new RestTemplate().postForEntity(URL, new HttpEntity<Student>(student, headers), String.class);
+        });
+    }
+
+    @Test
+    void testGetAll() {
+        ResponseEntity<Collection<Student>> responseEntity =
+                new RestTemplate().exchange(URL, HttpMethod.GET, null,
+                        new ParameterizedTypeReference<Collection<Student>>() {
+                        });
+
+        assertThat(responseEntity.getStatusCode(), equalTo(HttpStatus.OK));
+        responseEntity.getBody().forEach(p -> {
+            System.out.println(p);
+        });
+    }
+
+    @Test
+    void testGetOnePathParam() {
+        ResponseEntity<Student> responseEntity =
+                new RestTemplate().exchange(URL + "/{id}", HttpMethod.GET, null, Student.class, 3);
+
+        assertThat(responseEntity.getStatusCode(), equalTo(HttpStatus.OK));
+        System.out.println(responseEntity.getBody());
+    }
+}
