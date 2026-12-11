@@ -2,11 +2,11 @@ package com.student.controller;
 
 import java.util.Collection;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.student.StudentProperties;
 import com.student.core.Student;
 import com.student.service.StudentService;
 import jakarta.inject.Inject;
@@ -15,15 +15,15 @@ import jakarta.inject.Inject;
 @RequestMapping("/student")
 public class StudentController {
 
-    @Value("${greeting}")
-private String message;
+    @Inject
+    private StudentProperties studentProperties;
 
     @Inject
     private StudentService studentService;
 
-    @GetMapping("msg")
+    @GetMapping("/msg")
     public String getMessage() {
-        return message;
+        return studentProperties.getGreeting();
     }
 
     @GetMapping
