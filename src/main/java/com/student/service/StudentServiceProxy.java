@@ -41,4 +41,9 @@ public Collection<Student> getAllStudentsInDepartment(String department, String 
     logger.info("Chamando o serviço getAllStudentsInDepartment()");
     return realService.getAllStudentsInDepartment(department, lastNameLike);
 }
+@Override
+public void add(Student student) {
+    logger.info("Chamando o serviço add()");
+    realService.add(student);
+}
 }

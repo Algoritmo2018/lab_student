@@ -45,4 +45,13 @@ public class StudentDaoImpl implements StudentDao {
         }
         return null;
     }
+    @Override
+public void add(Student student) {
+    long id = students.stream()
+            .mapToLong(s -> s.getId())
+            .max()
+            .orElse(0L) + 1;
+    student.setId(id);
+    students.add(student);
+}
 }

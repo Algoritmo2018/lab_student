@@ -82,4 +82,10 @@ public Collection<Student> getAllStudentsInDepartment(String department, String 
             .filter(p -> p.getName() != null && p.getName().contains(lastNameLike))
             .collect(Collectors.toList());
 }
+@Override
+public void add(Student student) {
+    if (student.getName() != null && student.getDept() != null) {
+        studentDao.add(student);
+    }
+}
 }
