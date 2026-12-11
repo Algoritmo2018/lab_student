@@ -54,4 +54,19 @@ public class College {
     public void setState(String state) {
         this.state = state;
     }
+    @Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    College college = (College) o;
+    return java.util.Objects.equals(name, college.name) &&
+           java.util.Objects.equals(street, college.street) &&
+           java.util.Objects.equals(city, college.city) &&
+           java.util.Objects.equals(state, college.state);
+}
+
+@Override
+public int hashCode() {
+    return java.util.Objects.hash(name, street, city, state);
+}
 }

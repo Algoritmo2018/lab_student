@@ -10,8 +10,8 @@ public class StudentDaoImpl implements StudentDao {
     private List<Student> students = new ArrayList<>();
 
     public StudentDaoImpl() {
-        College texas = new College("【entity-Texas State University¦canonical_name=Texas State University】", "601 University Dr", "San Marcos", "Texas");
-        College boston = new College("【entity-Boston College¦canonical_name=Boston College】", "140 Commonwealth Avenue", "Chestnut Hill", "Massachusetts");
+      College texas = new College("Texas State University", "601 University Dr", "San Marcos", "Texas");
+College boston = new College("Boston College", "140 Commonwealth Avenue", "Chestnut Hill", "Massachusetts");
 
         Student s1 = new Student(1L, "Eric", "Colbert", "English Literature", 145.00);
         s1.setCollege(texas);

@@ -1,0 +1,32 @@
+package com.student.controller;
+
+import java.util.Collection;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.student.core.College;
+import com.student.service.StudentService;
+
+import jakarta.inject.Inject;
+
+@Controller
+@RequestMapping("/school")
+public class SchoolController {
+
+    @Inject
+    private StudentService studentService;
+
+    @GetMapping
+    public ModelAndView getAllSchools() {
+        Collection<College> colleges = studentService.getAllStudents().stream()
+                .map(p -> p.getCollege())
+                .filter(c -> c != null)
+                .distinct()
+                .collect(Collectors.toList());
+        return new ModelAndView("home", "colleges", colleges);
+    }
+}
