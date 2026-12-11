@@ -1,4 +1,3 @@
-
 package com.student.core;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -8,26 +7,25 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @JsonInclude(Include.NON_NULL)
 @XmlRootElement
 public class Student {
+
     private Long id;
-    private String name;
-    private String email;
+    private String firstName;
+    private String surname;
     private String dept;
+    private Double fees;
+    private College college;
+
     public Student() {
     }
 
-    public Student(Long id, String name, String email) {
+    public Student(Long id, String firstName, String surname, String dept, Double fees) {
         this.id = id;
-        this.name = name;
-        this.email = email;
-    }
-   public String getDept() {
-        return dept;
+        this.firstName = firstName;
+        this.surname = surname;
+        this.dept = dept;
+        this.fees = fees;
     }
 
-    public void setDept(String dept) {
-        this.dept = dept;
-    }
-    
     public Long getId() {
         return id;
     }
@@ -36,24 +34,43 @@ public class Student {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getEmail() {
-        return email;
+    public String getSurname() {
+        return surname;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 
-    @Override
-    public String toString() {
-        return "Student{id=" + id + ", name='" + name + "', email='" + email + "'}";
+    public String getDept() {
+        return dept;
+    }
+
+    public void setDept(String dept) {
+        this.dept = dept;
+    }
+
+    public Double getFees() {
+        return fees;
+    }
+
+    public void setFees(Double fees) {
+        this.fees = fees;
+    }
+
+    public College getCollege() {
+        return college;
+    }
+
+    public void setCollege(College college) {
+        this.college = college;
     }
 }

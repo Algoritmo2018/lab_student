@@ -74,18 +74,18 @@ public class StudentServiceImpl implements StudentService {
     public Student getStudentById(Long id) {
         return studentDao.findById(id);
     }
-    @Override
+@Override
 public Collection<Student> getAllStudentsInDepartment(String department, String lastNameLike) {
     return studentDao.findAll()
             .stream()
             .filter(p -> p.getDept().equals(department))
-            .filter(p -> p.getName() != null && p.getName().contains(lastNameLike))
+            .filter(p -> p.getSurname() != null && p.getSurname().contains(lastNameLike))
             .collect(Collectors.toList());
 }
 @Override
 public void add(Student student) {
-    if (student.getName() != null && student.getDept() != null) {
+    if (student.getFirstName() != null && student.getSurname() != null && student.getDept() != null) {
         studentDao.add(student);
     }
 }
-}
+} 

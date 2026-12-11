@@ -14,7 +14,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
-
+import com.student.core.College;
 import com.student.core.Student;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -32,35 +32,33 @@ public class StudentControllerTest {
     }
 
     @Test
-    void testAdd() {
-        Student student = new Student(0L, "Susan Doubtfire", "susan@college.com");
-        student.setDept("French");
+void testAdd() {
+    Student student = new Student(0L, "Susan", "Doubtfire", "French", 75.00);
+    student.setCollege(new College("【entity-Boston College¦canonical_name=Boston College】", "140 Commonwealth Avenue", "Chestnut Hill", "Massachusetts"));
 
-        ResponseEntity<String> responseEntity = new RestTemplate()
-                .postForEntity(URL, new HttpEntity<Student>(student, headers), String.class);
+    ResponseEntity<String> responseEntity = new RestTemplate()
+            .postForEntity(URL, new HttpEntity<Student>(student, headers), String.class);
 
-        // O POST do 6.1 devolve 202 + header Location: /college/student/{id}
-        String locationUrl = responseEntity.getHeaders().get("location").get(0);
-        System.out.println("Location: " + locationUrl);
+    String locationUrl = responseEntity.getHeaders().get("location").get(0);
+    System.out.println("Location: " + locationUrl);
 
-        // Vai buscar o aluno novo com o URL do header
-        ResponseEntity<Student> response = new RestTemplate()
-                .getForEntity("http://localhost:8081" + locationUrl, Student.class);
+    ResponseEntity<Student> response = new RestTemplate()
+            .getForEntity("http://localhost:8081" + locationUrl, Student.class);
 
-        System.out.println(response.getBody());
-        assertThat(response.getStatusCode(), equalTo(HttpStatus.OK));
-    }
+    System.out.println(response.getBody());
+    assertThat(response.getStatusCode(), equalTo(HttpStatus.OK));
+}
 
-    @Test
-    void testAddNegative() {
-        // name = null -> o teu StudentServiceImpl não chama o DAO -> 400
-        Student student = new Student(0L, null, "susan@college.com");
-        student.setDept("French");
+@Test
+void testAddNegative() {
+    // firstName = null -> o StudentServiceImpl não chama o DAO -> 400
+    Student student = new Student(0L, null, "Doubtfire", "French", 75.00);
+    student.setCollege(new College("【entity-Boston College¦canonical_name=Boston College】", "140 Commonwealth Avenue", "Chestnut Hill", "Massachusetts"));
 
-        Assertions.assertThrows(HttpClientErrorException.class, () -> {
-            new RestTemplate().postForEntity(URL, new HttpEntity<Student>(student, headers), String.class);
-        });
-    }
+    Assertions.assertThrows(HttpClientErrorException.class, () -> {
+        new RestTemplate().postForEntity(URL, new HttpEntity<Student>(student, headers), String.class);
+    });
+}
 
     @Test
     void testGetAll() {

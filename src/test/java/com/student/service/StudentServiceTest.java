@@ -29,55 +29,50 @@ public class StudentServiceTest {
     public void testStudentServiceBean() {
         assertNotNull(studentService);
 
-        studentService.registerStudent(new Student(1L, "Luis", "luis@email.com"));
-        studentService.registerStudent(new Student(2L, "Ana", "ana@email.com"));
-        studentService.registerStudent(new Student(3L, "Joao", "joao@email.com"));
+        studentService.registerStudent(new Student(1L, "Luis", "Santos", "English Literature", 100.00));
+        studentService.registerStudent(new Student(2L, "Ana", "Costa", "Mathematics", 100.00));
+        studentService.registerStudent(new Student(3L, "Joao", "Silva", "English Literature", 100.00));
 
         assertThat(studentService.getAllStudents().size(), equalTo(2));
 
         studentService.getAllStudents().forEach(p -> {
-            System.out.printf("%-10s %-10s%n", p.getName(), p.getEmail());
+            System.out.printf("%-10s %-10s%n", p.getFirstName(), p.getSurname());
         });
     }
 
-    @Test
-    public void testFindStudentById() {
-        studentService.registerStudent(new Student(1L, "Luis", "luis@email.com"));
-        studentService.registerStudent(new Student(2L, "Ana", "ana@email.com"));
-        studentService.registerStudent(new Student(3L, "Joao", "joao@email.com"));
+     @Test
+public void testFindStudentById() {
+    // Usa um id que não existe nos semeados, senão o 1L já é o Eric
+    studentService.registerStudent(new Student(99L, "Luis", "Santos", "English Literature", 100.00));
+    studentService.registerStudent(new Student(100L, "Ana", "Costa", "Mathematics", 100.00));
 
-        Student found = studentService.getAllStudents().stream()
-                .filter(s -> s.getId().equals(1L))
-                .findFirst()
-                .orElse(null);
+    Student found = studentService.getStudentById(99L);
 
-        assertNotNull(found);
-        assertEquals("Luis", found.getName());
-        assertEquals("luis@email.com", found.getEmail());
-    }
+    assertNotNull(found);
+    assertEquals("Luis", found.getFirstName());
+    assertEquals("Santos", found.getSurname());
+}
 
-    @Test
-    public void testGetDepartments() {
-        Student s1 = new Student(1L, "Luis", "luis@email.com");
-        s1.setDept("English Literature");
-        studentService.registerStudent(s1);
+@Test
+public void testGetDepartments() {
+    Student s1 = new Student(1L, "Luis", "Santos", "English Literature", 100.00);
+    studentService.registerStudent(s1);
 
-        Student s2 = new Student(2L, "Ana", "ana@email.com");
-        s2.setDept("Mathematics");
-        studentService.registerStudent(s2);
+    Student s2 = new Student(2L, "Ana", "Costa", "Mathematics", 100.00);
+    studentService.registerStudent(s2);
 
-        Student s3 = new Student(3L, "Joao", "joao@email.com");
-        s3.setDept("English Literature");
-        studentService.registerStudent(s3);
+    Student s3 = new Student(3L, "Joao", "Silva", "English Literature", 100.00);
+    studentService.registerStudent(s3);
 
-        Collection<Student> departments = studentService.getDepartments();
+    Collection<Student> departments = studentService.getDepartments();
 
-        assertNotNull(departments);
-        assertEquals(2, departments.size());
+    assertNotNull(departments);
+    // 3 semeados de English + 2 novos = 5
+    assertEquals(5, departments.size());
 
-        departments.forEach(p -> {
-            System.out.printf("%-10s %-10s %-20s%n", p.getName(), p.getEmail(), p.getDept());
-            assertEquals("English Literature", p.getDept());
-        });
-    }
+    departments.forEach(p -> {
+        System.out.printf("%-10s %-10s %-20s%n", p.getFirstName(), p.getSurname(), p.getDept());
+        assertEquals("English Literature", p.getDept());
+    });
+}
 }
