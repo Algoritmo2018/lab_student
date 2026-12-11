@@ -15,8 +15,8 @@ import jakarta.inject.Inject;
 @RequestMapping("/student")
 public class StudentController {
 
-    @Value("${message}")
-    private String message;
+    @Value("${greeting}")
+private String message;
 
     @Inject
     private StudentService studentService;
