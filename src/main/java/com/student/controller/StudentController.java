@@ -18,6 +18,8 @@ import com.student.StudentProperties;
 import com.student.core.Student;
 import com.student.service.StudentService;
 import jakarta.inject.Inject;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 @RequestMapping("/student")
@@ -41,11 +43,11 @@ public class StudentController {
         return studentService.getStudentById(id);
     }
 
-    // Lab 5.1 - corrigido: get() -> getStudentById()
-    @GetMapping("/single")
-    public Student getSingleStudent(@RequestParam("id") Optional<Long> optional) {
-        return studentService.getStudentById(optional.orElse(11L));
-    }
+  @GetMapping(path = "/single",
+        produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+public ResponseEntity<Student> getSingleStudent(@RequestParam("id") Optional<Long> optional) {
+    return ResponseEntity.ok(studentService.getStudentById(optional.orElse(11L)));
+}
 
     // Lab 5.2 - novo
     @GetMapping("/search/{department}")

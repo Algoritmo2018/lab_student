@@ -83,4 +83,33 @@ public class StudentControllerTest {
         assertThat(responseEntity.getStatusCode(), equalTo(HttpStatus.OK));
         System.out.println(responseEntity.getBody());
     }
+    @Test
+void testGetOneRequestParam() {
+    // 1. Pedir XML
+    HttpHeaders headers = new HttpHeaders();
+    headers.add("accept", MediaType.APPLICATION_XML_VALUE);
+
+    ResponseEntity<String> responseEntity = new RestTemplate()
+            .exchange(URL + "/single?id={id}", HttpMethod.GET,
+                    new HttpEntity<String>(headers), String.class, 1);
+    System.out.println("XML: " + responseEntity.getBody());
+
+    // 2. Pedir JSON
+    headers = new HttpHeaders();
+    headers.add("accept", MediaType.APPLICATION_JSON_VALUE);
+
+    responseEntity = new RestTemplate()
+            .exchange(URL + "/single?id={id}", HttpMethod.GET,
+                    new HttpEntity<String>(headers), String.class, 1);
+    System.out.println("JSON: " + responseEntity.getBody());
+
+    // 3. Pedir os dois, XML primeiro
+    headers = new HttpHeaders();
+    headers.add("accept", "application/xml, application/json");
+
+    responseEntity = new RestTemplate()
+            .exchange(URL + "/single?id={id}", HttpMethod.GET,
+                    new HttpEntity<String>(headers), String.class, 1);
+    System.out.println("XML+JSON: " + responseEntity.getBody());
+}
 }
