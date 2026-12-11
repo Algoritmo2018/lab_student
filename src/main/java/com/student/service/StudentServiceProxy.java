@@ -36,4 +36,9 @@ public class StudentServiceProxy implements StudentService {
         logger.info("Chamando o serviço getDepartments()");
         return realService.getDepartments();
     }
+    @Override
+public Collection<Student> getAllStudentsInDepartment(String department, String lastNameLike) {
+    logger.info("Chamando o serviço getAllStudentsInDepartment()");
+    return realService.getAllStudentsInDepartment(department, lastNameLike);
+}
 }

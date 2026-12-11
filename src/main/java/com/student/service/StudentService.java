@@ -9,4 +9,5 @@ public interface StudentService {
     List<Student> getAllStudents();
     Student getStudentById(Long id);
     Collection<Student> getDepartments();
+    Collection<Student> getAllStudentsInDepartment(String department, String lastNameLike);
 }
